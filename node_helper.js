@@ -56,7 +56,7 @@ module.exports = NodeHelper.create({
 		});
 		// Allows to run action from url call using POST
 		this.expressApp.post("/action/:notif", function (req, res) {
-			const payload = { notification: req.params.notif, params: req.body };
+			const payload = { notification: req.params.notif, params: req.body || {} };
 			Log.info("Forward notification", payload);
 			self.sendSocketNotification("NOTIFICATION_FROM_URL", payload);
 			res.sendStatus(200);
